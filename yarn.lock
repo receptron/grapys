@@ -1714,6 +1714,13 @@
   dependencies:
     "@volar/source-map" "2.4.30"
 
+"@volar/language-core@2.4.31":
+  version "2.4.31"
+  resolved "https://registry.yarnpkg.com/@volar/language-core/-/language-core-2.4.31.tgz#eef387ba605bf98cef16cef973db57ca9daeeb70"
+  integrity sha512-OM+OZfynHa1/4WlC8klqvwTQVmhYUZuwpAKdfl/rlvK8jaIozMD5qwXsOkxcRJA2tC+TEFsG1K81lNP4s/IAzQ==
+  dependencies:
+    "@volar/source-map" "2.4.31"
+
 "@volar/language-service@2.4.30":
   version "2.4.30"
   resolved "https://registry.yarnpkg.com/@volar/language-service/-/language-service-2.4.30.tgz#1901253c457e3bb51c2ad7b7bafc1d36db7864fe"
@@ -1724,18 +1731,43 @@
     vscode-languageserver-textdocument "^1.0.11"
     vscode-uri "^3.0.8"
 
+"@volar/language-service@2.4.31":
+  version "2.4.31"
+  resolved "https://registry.yarnpkg.com/@volar/language-service/-/language-service-2.4.31.tgz#d3a725244a8a554765afe7d1e82d7e51150a28d1"
+  integrity sha512-LM9HFsBVhHZ7RbFUZK9P23FvamK8XCDcN0kNgOTts02wVgnygo3ReLbmBmUZ3GuYnrYn6HHoQvqk/eHIzzTnrg==
+  dependencies:
+    "@volar/language-core" "2.4.31"
+    vscode-languageserver-protocol "^3.17.5"
+    vscode-languageserver-textdocument "^1.0.11"
+    vscode-uri "^3.0.8"
+
 "@volar/source-map@2.4.30":
   version "2.4.30"
   resolved "https://registry.yarnpkg.com/@volar/source-map/-/source-map-2.4.30.tgz#2199701655ce4bfafb963d64f16125ed4fff2ee8"
   integrity sha512-zym1ob/KwDDyN+0jGVtxwbxJSRRnUvv5HspCtz3yEfVVdCG4/dzxJktMGPAgemqRuVs81O0o/y0q3qOUErR8kg==
 
-"@volar/typescript@2.4.30", "@volar/typescript@^2.4.26":
+"@volar/source-map@2.4.31":
+  version "2.4.31"
+  resolved "https://registry.yarnpkg.com/@volar/source-map/-/source-map-2.4.31.tgz#0b9020e8c727b7b596f799fe85bc0368a905031a"
+  integrity sha512-odi31S3mKm57aO7Pd5P624FmGIB49U4lUPnYRUKvCDa8WZy5N5Yb+GMp2WJNaeIr4+q0ijNpuHsJLrfEiWvHtA==
+
+"@volar/typescript@2.4.30":
   version "2.4.30"
   resolved "https://registry.yarnpkg.com/@volar/typescript/-/typescript-2.4.30.tgz#02b379775b5516898e23745d1bc0e954227edbc4"
   integrity sha512-/DgA5tgYFPfrLFuSjIMXMGHk1LQv2+P8eny6+BhGNzFJELWIW7UZlc56ZLIRFhLsPpMfIFxM8/HvOPBggrjTZg==
   dependencies:
     "@volar/language-core" "2.4.30"
     "@volar/language-service" "2.4.30"
+    path-browserify "^1.0.1"
+    vscode-uri "^3.0.8"
+
+"@volar/typescript@^2.4.26":
+  version "2.4.31"
+  resolved "https://registry.yarnpkg.com/@volar/typescript/-/typescript-2.4.31.tgz#8c0b544de34d06cc918eac200ebf8381e18a98e5"
+  integrity sha512-OBHLLAi03AmaRWqzytdFhgtW2B3HM+2/vXFkvnZAlEKltalUTyu+No7g9aZx7e9efrDLOtHsd/3PgCHSfgVJ/Q==
+  dependencies:
+    "@volar/language-core" "2.4.31"
+    "@volar/language-service" "2.4.31"
     path-browserify "^1.0.1"
     vscode-uri "^3.0.8"
 
@@ -2595,10 +2627,15 @@ google-auth-library@^10.3.0:
     google-logging-utils "1.1.3"
     jws "^4.0.0"
 
-google-logging-utils@1.1.3, google-logging-utils@^1.0.0:
+google-logging-utils@1.1.3:
   version "1.1.3"
   resolved "https://registry.yarnpkg.com/google-logging-utils/-/google-logging-utils-1.1.3.tgz#17b71f1f95d266d2ddd356b8f00178433f041b17"
   integrity sha512-eAmLkjDjAFCVXg7A1unxHsLf961m6y17QFqXqAXGj/gVkKFrEICfStRfwUlGNfeCEjNRa32JEWOUTlYXPyyKvA==
+
+google-logging-utils@^1.0.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/google-logging-utils/-/google-logging-utils-1.2.0.tgz#89dd643f986c765e61bfa2d01cada2292fe5bfd7"
+  integrity sha512-WE9av4wKDZgRjBwgVUabocx8T6/7o3Ca1Fat46FXDhXVAFibzNadedcOXrdgd1Kzmk8tsk/9ZH89Wyf/SqeZ3A==
 
 graceful-fs@^4.2.4:
   version "4.2.12"
