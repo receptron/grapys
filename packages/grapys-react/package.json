@@ -13,8 +13,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.4",
-    "zustand": "^5.0.15"
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.0.16"
   },
   "devDependencies": {}
 }
