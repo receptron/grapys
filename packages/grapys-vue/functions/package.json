@@ -19,20 +19,20 @@
     "@graphai/openai_agent": "^2.1.0",
     "@receptron/graphai_firebase_functions": "^1.1.0",
     "firebase-admin": "^13.10.0",
-    "firebase-functions": "^7.4.0",
+    "firebase-functions": "^7.4.1",
     "graphai": "^2.0.18"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.71.2",
-    "@typescript-eslint/parser": "^8.71.2",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-sonarjs": "^4.2.2",
-    "globals": "^17.13.0",
-    "prettier": "^3.9.10",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2"
+    "typescript-eslint": "^8.77.0"
   },
   "private": true
 }
