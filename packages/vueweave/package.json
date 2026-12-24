@@ -37,15 +37,15 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "prettier": "^3.10.2",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.6",
     "vite-plugin-dts": "^5.1.2",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1",
-    "vue-tsc": "^3.3.14"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "vue-tsc": "^3.4.4"
   }
 }
