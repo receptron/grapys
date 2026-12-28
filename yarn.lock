@@ -1008,34 +1008,12 @@
   resolved "https://registry.yarnpkg.com/@keyv/serialize/-/serialize-1.1.1.tgz#0c01dd3a3483882af7cf3878d4e71d505c81fc4a"
   integrity sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==
 
-"@mlc-ai/web-llm@^0.2.89":
-  version "0.2.89"
-  resolved "https://registry.yarnpkg.com/@mlc-ai/web-llm/-/web-llm-0.2.89.tgz#d98cd9852327857bed7cbe1747f0e3c8b71ecc16"
-  integrity sha512-DfWwDED9Lrdh3IspBvDiJypGqQ4KVrjz1FYNQc9fqNOyetpk8QvWj75mld8aEaGGWfU1/83yNZw5vFI6599Fxg==
+"@mlc-ai/web-llm@0.2.79":
+  version "0.2.79"
+  resolved "https://registry.yarnpkg.com/@mlc-ai/web-llm/-/web-llm-0.2.79.tgz#a0dcfc54bf5d843090be67fd9b168e4de087bc93"
+  integrity sha512-Hy1ZHQ0o2bZGZoVnGK48+fts/ZSKwLe96xjvqL/6C59Mem9HoHTcFE07NC2E23mRmhd01tL655N6CPeYmwWgwQ==
   dependencies:
-    "@mlc-ai/web-runtime" "0.28.0-dev2"
-    "@mlc-ai/web-tokenizers" "^0.1.6"
-    "@mlc-ai/web-xgrammar" "0.1.27"
-    "@types/chrome" "^0.0.266"
-    "@webgpu/types" "^0.1.24"
     loglevel "^1.9.1"
-
-"@mlc-ai/web-runtime@0.28.0-dev2":
-  version "0.28.0-dev2"
-  resolved "https://registry.yarnpkg.com/@mlc-ai/web-runtime/-/web-runtime-0.28.0-dev2.tgz#1a948ab1575a72ac982f711cea12d3115607290d"
-  integrity sha512-79SdrcL6WKwlK10gYUHhyB134cTN3fL8kFnrsr6bVt9gKFKmFvJeSPjueJcvx0br71X/L+NtD3dmCAD8WGTcrw==
-  dependencies:
-    tslib "^2.8.1"
-
-"@mlc-ai/web-tokenizers@^0.1.6":
-  version "0.1.6"
-  resolved "https://registry.yarnpkg.com/@mlc-ai/web-tokenizers/-/web-tokenizers-0.1.6.tgz#4aa14b2140e8231e0f7d74828526ccb16afec77e"
-  integrity sha512-A5GSqUSnMjDkPoXBFFtbbW3F/qygCixuwbi7/EUMzcpgwFOAhD9vSZZBchK3IpC0c6TKlcDqAYDYp8vpb8/4vA==
-
-"@mlc-ai/web-xgrammar@0.1.27":
-  version "0.1.27"
-  resolved "https://registry.yarnpkg.com/@mlc-ai/web-xgrammar/-/web-xgrammar-0.1.27.tgz#70568513d6446acb18f59359ea93ec03ab699de3"
-  integrity sha512-0WJvW3mjotHA2NeAfaWFE2pQkOgXH9xC2U4IQOJNcioLac0k6VjSbj14jBRprt89frnPzxLo280riaEb+ZQqbg==
 
 "@napi-rs/wasm-runtime@^1.2.2", "@napi-rs/wasm-runtime@~1.2.7":
   version "1.2.7"
@@ -1541,35 +1519,10 @@
   dependencies:
     tslib "^2.4.0"
 
-"@types/chrome@^0.0.266":
-  version "0.0.266"
-  resolved "https://registry.yarnpkg.com/@types/chrome/-/chrome-0.0.266.tgz#1ef0c3076ea05489db2a04a057657587920d2390"
-  integrity sha512-QSQWJTL7NjZElvq/6/E5C1+pHgEP8UAJzwoz7M4vSJ7AECt6NNehJ+tU6snnvuTqZOBjFCivvitYo5+8tNPmhg==
-  dependencies:
-    "@types/filesystem" "*"
-    "@types/har-format" "*"
-
 "@types/estree@^1.0.0", "@types/estree@^1.0.6", "@types/estree@^1.0.8":
   version "1.0.10"
   resolved "https://registry.yarnpkg.com/@types/estree/-/estree-1.0.10.tgz#8a4a266065af8c2fcf5983153cd97c11b313d0c6"
   integrity sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==
-
-"@types/filesystem@*":
-  version "0.0.36"
-  resolved "https://registry.yarnpkg.com/@types/filesystem/-/filesystem-0.0.36.tgz#7227c2d76bfed1b21819db310816c7821d303857"
-  integrity sha512-vPDXOZuannb9FZdxgHnqSwAG/jvdGM8Wq+6N4D/d80z+D4HWH+bItqsZaVRQykAn6WEVeEkLm2oQigyHtgb0RA==
-  dependencies:
-    "@types/filewriter" "*"
-
-"@types/filewriter@*":
-  version "0.0.33"
-  resolved "https://registry.yarnpkg.com/@types/filewriter/-/filewriter-0.0.33.tgz#d9d611db9d9cd99ae4e458de420eeb64ad604ea8"
-  integrity sha512-xFU8ZXTw4gd358lb2jw25nxY9QAgqn2+bKKjKOYfNCzN4DKCFetK7sPtrlpg66Ywe3vWY9FNxprZawAh9wfJ3g==
-
-"@types/har-format@*":
-  version "1.2.16"
-  resolved "https://registry.yarnpkg.com/@types/har-format/-/har-format-1.2.16.tgz#b71ede8681400cc08b3685f061c31e416cf94944"
-  integrity sha512-fluxdy7ryD3MV6h8pTfTYpy/xQzCFC7m89nOH9y94cNqJ1mDIDPut7MnRHI3F6qRmh/cT2fUjG1MLdCNb4hE9A==
 
 "@types/highlight.js@^10.1.0":
   version "10.1.0"
@@ -1903,11 +1856,6 @@
   version "3.5.48"
   resolved "https://registry.yarnpkg.com/@vue/shared/-/shared-3.5.48.tgz#419ee0e1c0a4d4d3a6e268ea5fb223ad6cd083eb"
   integrity sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==
-
-"@webgpu/types@^0.1.24":
-  version "0.1.74"
-  resolved "https://registry.yarnpkg.com/@webgpu/types/-/types-0.1.74.tgz#e0e0417074a90da1929c7bf710d6bb970aa91b13"
-  integrity sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==
 
 acorn-jsx@^5.3.2:
   version "5.3.2"
