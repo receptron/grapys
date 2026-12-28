@@ -13,7 +13,15 @@ test("a value that is already there is kept", () => {
   assert.deepStrictEqual(loopOfType("while", { loopType: "while", while: ":llm.text" }), { loopType: "while", while: ":llm.text" });
 });
 
-test("values of another loop type are dropped", () => {
-  assert.deepStrictEqual(loopOfType("none", { loopType: "count", count: 5 }), { loopType: "none" });
-  assert.deepStrictEqual(loopOfType("count", { loopType: "while", while: ":llm.text" }), { loopType: "count", count: 1 });
+test("a count of zero is kept", () => {
+  assert.deepStrictEqual(loopOfType("count", { loopType: "count", count: 0 }), { loopType: "count", count: 0 });
+});
+
+test("the value of another loop type survives a switch and back", () => {
+  const count = { loopType: "count", count: 5 } as const;
+  assert.strictEqual(loopOfType("count", loopOfType("none", count)).count, 5);
+  assert.strictEqual(loopOfType("count", loopOfType("while", count)).count, 5);
+  const whileLoop = { loopType: "while", while: ":llm.text" } as const;
+  assert.strictEqual(loopOfType("while", loopOfType("none", whileLoop)).while, ":llm.text");
+  assert.strictEqual(loopOfType("while", loopOfType("count", whileLoop)).while, ":llm.text");
 });

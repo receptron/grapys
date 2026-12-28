@@ -72,7 +72,7 @@ const LoopComponent = () => {
               type="number"
               className="w-full rounded-md border border-gray-300 p-1 text-black"
               ref={countRef}
-              value={loop.count || "1"}
+              value={loop.count ?? 1}
               onChange={(e) => updateLoop({ ...loop, count: Number(e.target.value) })}
             />
           </div>
