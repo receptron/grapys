@@ -3,6 +3,7 @@
 This is a tool for creating GraphAI workflows via a GUI. It is available in both Vue and React versions, both of which support the same features.
 
 ## Quick start 🚀
+  - Create the configuration files as described in the README of [`grapys-react`](packages/grapys-react/README.md) or [`grapys-vue`](packages/grapys-vue/README.md)
   - `cd packages/grapys-react` or `cd packages/grapys-vue`
   - `yarn install`
   - `yarn run dev`

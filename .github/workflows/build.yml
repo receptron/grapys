@@ -38,3 +38,6 @@ jobs:
     - run: yarn workspace vueweave run build
     - run: yarn workspace grapys-vue run build
     - run: yarn workspace grapys-vue run lint
+    # Git for Windows checks out the shared symbolic links as text files.
+    - if: runner.os != 'Windows'
+      run: yarn workspace grapys-react run build

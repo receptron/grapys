@@ -2,6 +2,10 @@ import { useRef, useState, useMemo, useCallback } from "react";
 import { useLocalStore, node2Record } from "../store/index";
 import type { Position, NewEdgeStartEventData, NewEdgeData, ClosestNodeData, GUINearestData } from "../package/utils";
 import { edgeStartEventData, edgeUpdateEventData, edgeEndEventData, pickNearestNode, pickNearestConnect, isEdgeConnectable } from "../utils/utils/gui";
+import { validateEdgeConnection } from "../utils/gui/utils";
+import type { NestedGraphList } from "../utils/gui/type";
+
+const nestedGraphs: NestedGraphList = []; // TODO: for nested graph
 
 export const useNewEdge = () => {
   const nodes = useLocalStore((state) => state.nodes());
@@ -63,8 +67,8 @@ export const useNewEdge = () => {
   }, [nearestData, newEdgeData]);
 
   const edgeConnectable = useMemo(() => {
-    return isEdgeConnectable(expectEdge, edges);
-  }, [expectEdge, edges]);
+    return isEdgeConnectable(expectEdge, edges, (edge, existingEdges) => validateEdgeConnection(edge, existingEdges, nodeRecords, nestedGraphs));
+  }, [expectEdge, edges, nodeRecords]);
 
   const onNewEdgeEnd = useCallback(() => {
     if (expectEdge && edgeConnectable) {
