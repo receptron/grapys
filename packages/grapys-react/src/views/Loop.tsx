@@ -1,14 +1,13 @@
-import { useEffect, useRef } from "react";
 import { useLocalStore } from "../store";
 
 import { getLoopWhileSources } from "../utils/gui/utils";
+import { loopOfType } from "../utils/loop";
 import { LoopDataType, NestedGraphList, GUILoopData } from "../utils/gui/type";
 
 const LoopComponent = () => {
   const nodes = useLocalStore((state) => state.nodes());
   const extra = useLocalStore((state) => state.extra());
   const updateExtra = useLocalStore((state) => state.updateExtra);
-  const countRef = useRef<HTMLInputElement | null>(null);
 
   const loop = (extra.loop ?? { loopType: "none" }) as GUILoopData;
 
@@ -19,29 +18,13 @@ const LoopComponent = () => {
     updateExtra({ ...extra, loop: newLoop });
   };
 
-  useEffect(() => {
-    const handleBlur = () => {
-      if (loop.loopType === "count") {
-        updateLoop({ loopType: "count", count: Number(loop.count) });
-      }
-    };
-    if (countRef.current) {
-      countRef.current.addEventListener("blur", handleBlur);
-    }
-    return () => {
-      if (countRef.current) {
-        countRef.current.removeEventListener("blur", handleBlur);
-      }
-    };
-  }, [countRef, loop]);
-
   return (
     <div className="absolute flex w-36 cursor-grab flex-col rounded-md bg-green-400 text-center text-white select-none">
       <div className="w-full rounded-t-md bg-green-500 py-1 text-center leading-none">Loop</div>
       <div className="my-4 p-2">
         <select
           className="w-full resize-none rounded-md border border-gray-300 p-1 text-black"
-          onChange={(e) => updateLoop({ ...loop, loopType: e.target.value as LoopDataType })}
+          onChange={(e) => updateLoop(loopOfType(e.target.value as LoopDataType, loop))}
           value={loop.loopType}
         >
           <option value="none">None</option>
@@ -70,8 +53,7 @@ const LoopComponent = () => {
             <input
               type="number"
               className="w-full rounded-md border border-gray-300 p-1 text-black"
-              ref={countRef}
-              value={loop.count || "1"}
+              value={loop.count ?? 1}
               onChange={(e) => updateLoop({ ...loop, count: Number(e.target.value) })}
             />
           </div>

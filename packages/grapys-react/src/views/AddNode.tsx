@@ -3,8 +3,12 @@ import { useLocalStore, node2Record } from "../store";
 import { agentProfiles } from "../utils/gui/data";
 import { getDefaultParams } from "../utils/gui/utils";
 
+// The React version has no nested graphs, and these agents cannot be drawn without one.
+const nodesKey = Object.entries(agentProfiles)
+  .filter(([, profile]) => !profile.isNestedGraph && !profile.isMap)
+  .map(([name]) => name);
+
 const AddNode = () => {
-  const nodesKey = Object.keys(agentProfiles);
   const [nodeId, setNodeId] = useState("");
   const [agent, setAgent] = useState(nodesKey[0] || "StaticNode");
   const [isError, setIsError] = useState(false);
