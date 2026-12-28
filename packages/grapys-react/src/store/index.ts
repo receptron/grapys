@@ -3,7 +3,7 @@ import {
   GUINodeData,
   GUIEdgeData,
   GUINodeDataRecord,
-  UpdateNodePositionData,
+  NodePositionData,
   HistoryData,
   HistoryPayload,
 } from "../package/utils";
@@ -27,7 +27,7 @@ export interface LocalState {
   deleteEdge: (edgeIndex: number) => void;
   deleteNode: (nodeIndex: number) => void;
 
-  updateNodePosition: (positionIndex: number, pos: UpdateNodePositionData) => void;
+  updateNodePosition: (positionIndex: number, pos: Partial<NodePositionData>) => void;
   pushDataToHistory: (name: string, data: HistoryPayload) => void;
   saveNodePositionData: () => void;
 
@@ -132,7 +132,7 @@ export const useLocalStore = create<LocalState>((set, get) => ({
     updateData([...currentData.nodes, nodeData], [...currentData.edges], { ...currentData.extra }, "addNode", true);
   },
 
-  updateNodePosition: (positionIndex: number, pos: UpdateNodePositionData) => {
+  updateNodePosition: (positionIndex: number, pos: Partial<NodePositionData>) => {
     set((state) => {
       const newNodes = [...state.currentData.nodes];
 

@@ -37,7 +37,7 @@ export const nodeHeaderClass: NodeStyleFn = (expectNearNode, __nodeData) => {
  * Default output port color
  * Override this for custom styling
  */
-export const nodeOutputClass: NodeOutputStyleFn = (expectNearNode, nodeData, isConnectable = true) => {
+export const nodeOutputClass: NodeOutputStyleFn = (expectNearNode, __nodeData, isConnectable = true) => {
   const { outputHighlight, notConnectable, output } = defaultPortColors;
   return (expectNearNode ? (isConnectable ? outputHighlight : notConnectable) : output) ?? "";
 };
@@ -46,7 +46,7 @@ export const nodeOutputClass: NodeOutputStyleFn = (expectNearNode, nodeData, isC
  * Default input port color
  * Override this for custom styling
  */
-export const nodeInputClass: NodeInputStyleFn = (expectNearNode, nodeData, isConnectable = true) => {
+export const nodeInputClass: NodeInputStyleFn = (expectNearNode, __nodeData, isConnectable = true) => {
   const { inputHighlight, notConnectable, input } = defaultPortColors;
   return (expectNearNode ? (isConnectable ? inputHighlight : notConnectable) : input) ?? "";
 };

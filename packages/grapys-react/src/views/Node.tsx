@@ -6,7 +6,7 @@ import type {
   NewEdgeStartEventData,
   Position,
   InputOutputData,
-  UpdateNodePositionData,
+  NodePositionData,
 } from "../package/utils";
 import type {
   UpdateStaticValue,
@@ -24,7 +24,7 @@ interface NodeProps {
   nodeData: GUINodeData;
   nearestData?: GUINearestData;
   nodeIndex: number;
-  onUpdatePosition: (position: UpdateNodePositionData) => void;
+  onUpdatePosition: (position: Partial<NodePositionData>) => void;
   onSavePosition: () => void;
   onNewEdgeStart: (data: NewEdgeStartEventData) => void;
   onNewEdge: (data: Position) => void;
@@ -265,7 +265,7 @@ const Node: React.FC<NodeProps> = ({
             }}
           >
             <div
-          className={`absolute left-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeInputClass(isExpectNearButton("outbound", index), nodeData, input as any, false)}`}
+          className={`absolute left-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeInputClass(isExpectNearButton("outbound", index), nodeData)}`}
               onMouseDown={(e) => onStartEdge(e, "inbound", index)}
             ></div>
             <span className="ml-2 text-xs whitespace-nowrap">{input.name}</span>

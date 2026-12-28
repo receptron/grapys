@@ -3,6 +3,8 @@ import type { EdgeData2 } from "../package/utils";
 import { convEdgePath } from "../utils/utils/gui";
 import { edgeColors } from "../utils/utils/classUtils";
 
+const portIndexOf = (end: EdgeData2) => (end.kind === "node" ? end.index : undefined);
+
 interface EdgeProps {
   sourceData: EdgeData2;
   targetData: EdgeData2;
@@ -15,7 +17,7 @@ const Edge: React.FC<EdgeProps> = ({ sourceData, targetData, isConnectable = tru
   const [isHover, setIsHover] = useState(false);
 
   const edgePath = useMemo(() => {
-    return convEdgePath(sourceData.index, sourceData?.data?.position ?? {}, targetData.index, targetData?.data?.position ?? {});
+    return convEdgePath(portIndexOf(sourceData), sourceData.data.position, portIndexOf(targetData), targetData.data.position);
   }, [sourceData, targetData]);
 
   return (
