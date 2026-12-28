@@ -23,6 +23,7 @@ import NodeComputedParams from "./NodeComputedParams";
 interface NodeProps {
   nodeData: GUINodeData;
   nearestData?: GUINearestData;
+  isConnectable: boolean;
   nodeIndex: number;
   onUpdatePosition: (position: Partial<NodePositionData>) => void;
   onSavePosition: () => void;
@@ -35,6 +36,7 @@ interface NodeProps {
 const Node: React.FC<NodeProps> = ({
   nodeData,
   nearestData,
+  isConnectable,
   nodeIndex,
   onUpdatePosition,
   onSavePosition,
@@ -248,7 +250,7 @@ const Node: React.FC<NodeProps> = ({
           >
             <span className="mr-2 text-xs whitespace-nowrap">{output.name}</span>
             <div
-              className={`absolute right-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeOutputClass(isExpectNearButton("inbound", index), nodeData)}`}
+              className={`absolute right-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeOutputClass(isExpectNearButton("inbound", index), nodeData, isConnectable)}`}
               onMouseDown={(e) => onStartEdge(e, "outbound", index)}
             ></div>
           </div>
@@ -265,7 +267,7 @@ const Node: React.FC<NodeProps> = ({
             }}
           >
             <div
-          className={`absolute left-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeInputClass(isExpectNearButton("outbound", index), nodeData)}`}
+          className={`absolute left-[-10px] h-4 w-4 min-w-[12px] rounded-full ${nodeInputClass(isExpectNearButton("outbound", index), nodeData, isConnectable)}`}
               onMouseDown={(e) => onStartEdge(e, "inbound", index)}
             ></div>
             <span className="ml-2 text-xs whitespace-nowrap">{input.name}</span>

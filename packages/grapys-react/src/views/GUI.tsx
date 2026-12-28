@@ -172,6 +172,7 @@ const GUI: FC = () => {
                 nodeIndex={index}
                 nodeData={node}
                 nearestData={nearestData}
+                isConnectable={edgeConnectable}
                 onUpdatePosition={(pos) => updateNodePosition(index, pos)}
                 onSavePosition={onSavePosition}
                 onNewEdgeStart={onNewEdgeStart}
