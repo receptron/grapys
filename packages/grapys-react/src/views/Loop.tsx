@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { useLocalStore } from "../store";
 
 import { getLoopWhileSources } from "../utils/gui/utils";
@@ -9,7 +8,6 @@ const LoopComponent = () => {
   const nodes = useLocalStore((state) => state.nodes());
   const extra = useLocalStore((state) => state.extra());
   const updateExtra = useLocalStore((state) => state.updateExtra);
-  const countRef = useRef<HTMLInputElement | null>(null);
 
   const loop = (extra.loop ?? { loopType: "none" }) as GUILoopData;
 
@@ -19,22 +17,6 @@ const LoopComponent = () => {
   const updateLoop = (newLoop: GUILoopData) => {
     updateExtra({ ...extra, loop: newLoop });
   };
-
-  useEffect(() => {
-    const handleBlur = () => {
-      if (loop.loopType === "count") {
-        updateLoop({ loopType: "count", count: Number(loop.count) });
-      }
-    };
-    if (countRef.current) {
-      countRef.current.addEventListener("blur", handleBlur);
-    }
-    return () => {
-      if (countRef.current) {
-        countRef.current.removeEventListener("blur", handleBlur);
-      }
-    };
-  }, [countRef, loop]);
 
   return (
     <div className="absolute flex w-36 cursor-grab flex-col rounded-md bg-green-400 text-center text-white select-none">
@@ -71,7 +53,6 @@ const LoopComponent = () => {
             <input
               type="number"
               className="w-full rounded-md border border-gray-300 p-1 text-black"
-              ref={countRef}
               value={loop.count ?? 1}
               onChange={(e) => updateLoop({ ...loop, count: Number(e.target.value) })}
             />

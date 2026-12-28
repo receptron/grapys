@@ -17,6 +17,10 @@ test("a count of zero is kept", () => {
   assert.deepStrictEqual(loopOfType("count", { loopType: "count", count: 0 }), { loopType: "count", count: 0 });
 });
 
+test("no loop can be chosen", () => {
+  assert.deepStrictEqual(loopOfType("none", { loopType: "count", count: 5 }), { loopType: "none", count: 5 });
+});
+
 test("the value of another loop type survives a switch and back", () => {
   const count = { loopType: "count", count: 5 } as const;
   assert.strictEqual(loopOfType("count", loopOfType("none", count)).count, 5);
