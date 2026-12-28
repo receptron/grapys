@@ -7,6 +7,7 @@ ln -s game-dev.ts project.ts
 ```
 ```
 yarn install
+yarn workspace vueweave run build:module
 ```
 
 ## OpenAI llm
