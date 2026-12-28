@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocalStore } from "../store";
 
 import { getLoopWhileSources } from "../utils/gui/utils";
+import { loopOfType } from "../utils/loop";
 import { LoopDataType, NestedGraphList, GUILoopData } from "../utils/gui/type";
 
 const LoopComponent = () => {
@@ -41,7 +42,7 @@ const LoopComponent = () => {
       <div className="my-4 p-2">
         <select
           className="w-full resize-none rounded-md border border-gray-300 p-1 text-black"
-          onChange={(e) => updateLoop({ ...loop, loopType: e.target.value as LoopDataType })}
+          onChange={(e) => updateLoop(loopOfType(e.target.value as LoopDataType, loop))}
           value={loop.loopType}
         >
           <option value="none">None</option>
