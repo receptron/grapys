@@ -52,5 +52,8 @@
     "@mlc-ai/web-llm": "^0.2.89",
     "@receptron/event_agent_generator": "^0.0.7",
     "graphai": "^2.0.18"
+  },
+  "resolutions": {
+    "**/@firebase/firestore/@grpc/grpc-js": "^1.13.6"
   }
 }
