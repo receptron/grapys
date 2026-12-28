@@ -3,6 +3,7 @@ import { getMergeValue, getMessages } from "@graphai/llm_utils";
 
 import * as webllm from "@mlc-ai/web-llm";
 
+// Keep web-llm at 0.2.79: later versions read tensor-cache.json, which this model does not provide.
 const appConfig = {
   model_list: [
     {
